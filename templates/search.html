@@ -78,6 +78,7 @@
                             <option value="Faces Canada">Faces Canada</option>
                             <option value="MARS Cosmetics">MARS Cosmetics</option>
                             <option value="Swiss Beauty">Swiss Beauty</option>
+                            <option value="Revlon">Revlon</option>
                         </select>
                     </div>
                     <div class="filter-group">
@@ -256,17 +257,38 @@
                         </div>
                         <div class="product-footer">
                             <span class="product-price">₹${product.price}</span>
-                            <button class="btn btn-sm btn-outline" onclick="viewProduct(${product.id})">
-                                View Details
-                            </button>
+                            <div class="product-actions">
+                                <button class="btn btn-sm btn-icon" onclick="toggleFavorite(${product.id}, this)" title="Add to favorites">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
             `).join('');
         }
         
-        function viewProduct(id) {
-            alert('Product detail view coming soon!');
+        async function toggleFavorite(productId, btn) {
+            try {
+                const icon = btn.querySelector('i');
+                if (icon.classList.contains('far')) {
+                    await fetch('/api/favorites', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ product_id: productId })
+                    });
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    btn.style.color = '#e74c3c';
+                } else {
+                    await fetch('/api/favorites/' + productId, { method: 'DELETE' });
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    btn.style.color = '';
+                }
+            } catch (e) {
+                console.error('Favorite toggle failed:', e);
+            }
         }
         
         // Search on Enter key

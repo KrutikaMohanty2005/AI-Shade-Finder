@@ -147,11 +147,11 @@
                                 <tbody>
                                     {% for rec in history %}
                                     <tr>
-                                        <td>{{ rec.created_at.strftime('%Y-%m-%d') if rec.created_at else 'N/A' }}</td>
+                                        <td>{{ rec.created_at if rec.created_at else 'N/A' }}</td>
                                         <td>{{ rec.skin_tone }}</td>
                                         <td>{{ rec.undertone }}</td>
                                         <td>{{ rec.skin_type }}</td>
-                                        <td>{{ rec.foundation|tojson|truncate(30) if rec.foundation else 'N/A' }}</td>
+                                        <td>{{ rec.foundation.name if rec.foundation else 'N/A' }}</td>
                                         <td>
                                             <button class="btn btn-sm btn-outline" onclick="viewRecommendation({{ rec.id }})">
                                                 <i class="fas fa-eye"></i>
@@ -173,15 +173,21 @@
                 </div>
 
                 <!-- Favorites Section -->
-                <div class="dashboard-card favorites-card">
+                <div class="dashboard-card favorites-card full-width">
                     <div class="card-header">
                         <h2><i class="fas fa-heart"></i> Favorites</h2>
                     </div>
                     <div class="card-body">
-                        <div class="empty-state">
-                            <i class="fas fa-heart-broken"></i>
-                            <h3>No Favorites Yet</h3>
-                            <p>Save your favorite products to your wishlist</p>
+                        <div id="favoritesContainer">
+                            <div class="empty-state">
+                                <i class="fas fa-heart-broken"></i>
+                                <h3>No Favorites Yet</h3>
+                                <p>Save your favorite products from the search page</p>
+                                <a href="/search" class="btn btn-primary">
+                                    <i class="fas fa-search"></i>
+                                    Browse Products
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -262,6 +268,45 @@
         function viewRecommendation(id) {
             alert('Recommendation detail view coming soon!');
         }
+
+        async function loadFavorites() {
+            try {
+                const response = await fetch('/api/favorites');
+                const data = await response.json();
+                const container = document.getElementById('favoritesContainer');
+                if (data.success && data.favorites.length > 0) {
+                    container.innerHTML = '<div class="products-grid">' + data.favorites.map(p => `
+                        <div class="product-card">
+                            <div class="product-info">
+                                <span class="product-brand">${p.brand}</span>
+                                <h3 class="product-name">${p.name}</h3>
+                                <div class="product-shade">
+                                    <span>${p.shade_name || ''}</span>
+                                    ${p.shade_code ? `<span class="shade-code">${p.shade_code}</span>` : ''}
+                                </div>
+                                <span class="product-price">₹${p.price}</span>
+                                <button class="btn btn-sm btn-outline" onclick="removeFavorite(${p.id})">
+                                    <i class="fas fa-heart-broken"></i> Remove
+                                </button>
+                            </div>
+                        </div>
+                    `).join('') + '</div>';
+                }
+            } catch (e) {
+                console.error('Failed to load favorites:', e);
+            }
+        }
+
+        async function removeFavorite(productId) {
+            try {
+                await fetch('/api/favorites/' + productId, { method: 'DELETE' });
+                loadFavorites();
+            } catch (e) {
+                console.error('Failed to remove favorite:', e);
+            }
+        }
+
+        loadFavorites();
     </script>
 </body>
 </html>
