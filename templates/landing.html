@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Shade Finder - Find Your Perfect Makeup Shade</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-magic"></i>
+                <span>AI Shade Finder</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/form">Find Shade</a>
+                <a href="/search">Search Products</a>
+                <a href="/dashboard">Dashboard</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <span class="hero-badge">AI-Powered Beauty</span>
+                    <h1>Find Your <span class="highlight">Perfect Shade</span></h1>
+                    <p class="hero-subtitle">
+                        Discover personalized makeup recommendations based on your unique skin tone, 
+                        undertone, and preferences. Our AI analyzes your features to find your ideal match.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="/form" class="btn btn-primary btn-lg">
+                            <i class="fas fa-sparkles"></i>
+                            Start Shade Finder
+                        </a>
+                        <a href="/search" class="btn btn-outline btn-lg">
+                            <i class="fas fa-search"></i>
+                            Browse Products
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-number">10+</span>
+                            <span class="stat-label">Beauty Brands</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Products</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">AI</span>
+                            <span class="stat-label">Powered</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="makeup-showcase">
+                        <div class="showcase-card card-1">
+                            <div class="card-icon foundation-icon"></div>
+                            <span>Foundation</span>
+                        </div>
+                        <div class="showcase-card card-2">
+                            <div class="card-icon concealer-icon"></div>
+                            <span>Concealer</span>
+                        </div>
+                        <div class="showcase-card card-3">
+                            <div class="card-icon blush-icon"></div>
+                            <span>Blush</span>
+                        </div>
+                        <div class="showcase-card card-4">
+                            <div class="card-icon lipstick-icon"></div>
+                            <span>Lipstick</span>
+                        </div>
+                    </div>
+                    <div class="floating-elements">
+                        <div class="float-element float-1"></div>
+                        <div class="float-element float-2"></div>
+                        <div class="float-element float-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-badge">How It Works</span>
+                    <h2>Your Beauty Journey</h2>
+                    <p>Three simple steps to find your perfect makeup match</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <h3>Tell Us About You</h3>
+                        <p>Share your skin tone, undertone, and skin type through our easy-to-use form</p>
+                        <span class="feature-step">01</span>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3>AI Analysis</h3>
+                        <p>Our intelligent algorithm analyzes your profile to find perfect matches</p>
+                        <span class="feature-step">02</span>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3>Get Recommendations</h3>
+                        <p>Receive personalized foundation, concealer, blush, and lipstick suggestions</p>
+                        <span class="feature-step">03</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="brands-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-badge">Trusted Brands</span>
+                    <h2>Featured Beauty Brands</h2>
+                    <p>We recommend products from the best in the beauty industry</p>
+                </div>
+                <div class="brands-scroll">
+                    <div class="brand-logo">Maybelline</div>
+                    <div class="brand-logo">L'Oréal Paris</div>
+                    <div class="brand-logo">Lakme</div>
+                    <div class="brand-logo">MAC Cosmetics</div>
+                    <div class="brand-logo">Huda Beauty</div>
+                    <div class="brand-logo">Colorbar</div>
+                    <div class="brand-logo">Kay Beauty</div>
+                    <div class="brand-logo">Faces Canada</div>
+                    <div class="brand-logo">MARS Cosmetics</div>
+                    <div class="brand-logo">Swiss Beauty</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="section-container">
+                <div class="cta-card">
+                    <div class="cta-content">
+                        <h2>Ready to Discover Your Perfect Shade?</h2>
+                        <p>Join thousands who have found their ideal makeup match with our AI-powered recommendations</p>
+                        <a href="/form" class="btn btn-primary btn-lg">
+                            <i class="fas fa-magic"></i>
+                            Find My Shade Now
+                        </a>
+                    </div>
+                    <div class="cta-decoration">
+                        <div class="deco-circle"></div>
+                        <div class="deco-circle"></div>
+                        <div class="deco-circle"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4><i class="fas fa-magic"></i> AI Shade Finder</h4>
+                <p>Your personal AI-powered makeup recommendation assistant. Find your perfect shade with precision.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/form">Find Shade</a></li>
+                    <li><a href="/search">Search Products</a></li>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Features</h4>
+                <ul>
+                    <li>AI-Powered Analysis</li>
+                    <li>Personalized Recommendations</li>
+                    <li>Multi-Brand Database</li>
+                    <li>Skin Tone Matching</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 AI Shade Finder. All rights reserved. Made with <i class="fas fa-heart"></i> for beauty enthusiasts.</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

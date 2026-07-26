@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Recommendations - AI Shade Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-magic"></i>
+                <span>AI Shade Finder</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/form">Find Shade</a>
+                <a href="/search">Search Products</a>
+                <a href="/dashboard">Dashboard</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="results-page">
+        <div class="results-container">
+            <div class="results-header">
+                <div class="header-content">
+                    <span class="results-badge"><i class="fas fa-check-circle"></i> Analysis Complete</span>
+                    <h1>Your Personalized Recommendations</h1>
+                    <p>Hi {{ user.name }}! Based on your {{ user.skin_tone }} skin with {{ user.undertone }} undertone</p>
+                </div>
+                <div class="header-actions">
+                    <a href="/dashboard" class="btn btn-outline">
+                        <i class="fas fa-tachometer-alt"></i>
+                        View Dashboard
+                    </a>
+                    <a href="/form" class="btn btn-primary">
+                        <i class="fas fa-redo"></i>
+                        Try Again
+                    </a>
+                </div>
+            </div>
+
+            <div class="results-grid">
+                <!-- Foundation Card -->
+                <div class="result-card foundation-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-tint"></i>
+                        </div>
+                        <h2>Foundation</h2>
+                        <span class="card-badge">Perfect Match</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="product-main">
+                            <h3>{{ recommendations.foundation.name }}</h3>
+                            <p class="product-code">{{ recommendations.foundation.code }}</p>
+                        </div>
+                        <div class="product-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Brand</span>
+                                <span class="detail-value">{{ recommendations.foundation.brand }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Finish</span>
+                                <span class="detail-value">{{ recommendations.foundation.finish }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Coverage</span>
+                                <span class="detail-value">{{ user.coverage }}</span>
+                            </div>
+                        </div>
+                        <div class="product-suitable">
+                            <i class="fas fa-check"></i>
+                            <span>{{ recommendations.foundation.suitable_for }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Concealer Card -->
+                <div class="result-card concealer-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h2>Concealer</h2>
+                        <span class="card-badge">Dual Match</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="concealer-options">
+                            <div class="concealer-item">
+                                <div class="concealer-type">
+                                    <i class="fas fa-sun"></i>
+                                    <span>Brightening</span>
+                                </div>
+                                <h3>{{ recommendations.concealer.brightening.shade }}</h3>
+                                <p>{{ recommendations.concealer.brightening.purpose }}</p>
+                            </div>
+                            <div class="concealer-divider"></div>
+                            <div class="concealer-item">
+                                <div class="concealer-type">
+                                    <i class="fas fa-magic"></i>
+                                    <span>Matching</span>
+                                </div>
+                                <h3>{{ recommendations.concealer.matching.shade }}</h3>
+                                <p>{{ recommendations.concealer.matching.purpose }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blush Card -->
+                <div class="result-card blush-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h2>Blush</h2>
+                        <span class="card-badge">Color Match</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="blush-recommendation">
+                            <h3>{{ recommendations.blush.name }}</h3>
+                            <p class="blush-reason">{{ recommendations.blush.reason }}</p>
+                        </div>
+                        <div class="blush-swatch" style="background: {{ 'linear-gradient(135deg, #F5B7B1, #F1948A)' if 'Peach' in recommendations.blush.name else 'linear-gradient(135deg, #D7BDE2, #BB8FCE)' if 'Berry' in recommendations.blush.name or 'Mauve' in recommendations.blush.name else 'linear-gradient(135deg, #F9E79F, #F5B041)' if 'Terracotta' in recommendations.blush.name else 'linear-gradient(135deg, #F5B7B1, #EC7063)' }}">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lipstick Card -->
+                <div class="result-card lipstick-card">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-kiss"></i>
+                        </div>
+                        <h2>Lipstick</h2>
+                        <span class="card-badge">3 Looks</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="lipstick-looks">
+                            <div class="lipstick-look">
+                                <div class="look-badge day">Day</div>
+                                <h4>{{ recommendations.lipstick.day.name }}</h4>
+                                <p>{{ recommendations.lipstick.day.brand }} - {{ recommendations.lipstick.day.code }}</p>
+                            </div>
+                            <div class="lipstick-look">
+                                <div class="look-badge office">Office</div>
+                                <h4>{{ recommendations.lipstick.office.name }}</h4>
+                                <p>{{ recommendations.lipstick.office.brand }} - {{ recommendations.lipstick.office.code }}</p>
+                            </div>
+                            <div class="lipstick-look">
+                                <div class="look-badge party">Party</div>
+                                <h4>{{ recommendations.lipstick.party.name }}</h4>
+                                <p>{{ recommendations.lipstick.party.brand }} - {{ recommendations.lipstick.party.code }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Extras Card -->
+                <div class="result-card extras-card full-width">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </div>
+                        <h2>Extra Recommendations</h2>
+                        <span class="card-badge">Complete Routine</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="extras-grid">
+                            <div class="extra-item">
+                                <div class="extra-icon primer">
+                                    <i class="fas fa-pump-soap"></i>
+                                </div>
+                                <div class="extra-content">
+                                    <span class="extra-category">Primer</span>
+                                    <h4>{{ recommendations.extras.primer.name }}</h4>
+                                    <p>{{ recommendations.extras.primer.brand }}</p>
+                                    <span class="extra-reason">{{ recommendations.extras.primer.reason }}</span>
+                                </div>
+                            </div>
+                            <div class="extra-item">
+                                <div class="extra-icon spray">
+                                    <i class="fas fa-spray-can"></i>
+                                </div>
+                                <div class="extra-content">
+                                    <span class="extra-category">Setting Spray</span>
+                                    <h4>{{ recommendations.extras.setting_spray.name }}</h4>
+                                    <p>{{ recommendations.extras.setting_spray.brand }}</p>
+                                    <span class="extra-reason">{{ recommendations.extras.setting_spray.reason }}</span>
+                                </div>
+                            </div>
+                            <div class="extra-item">
+                                <div class="extra-icon moisturizer">
+                                    <i class="fas fa-jar"></i>
+                                </div>
+                                <div class="extra-content">
+                                    <span class="extra-category">Moisturizer</span>
+                                    <h4>{{ recommendations.extras.moisturizer.name }}</h4>
+                                    <p>{{ recommendations.extras.moisturizer.brand }}</p>
+                                    <span class="extra-reason">{{ recommendations.extras.moisturizer.reason }}</span>
+                                </div>
+                            </div>
+                            <div class="extra-item">
+                                <div class="extra-icon sunscreen">
+                                    <i class="fas fa-sun"></i>
+                                </div>
+                                <div class="extra-content">
+                                    <span class="extra-category">Sunscreen</span>
+                                    <h4>{{ recommendations.extras.sunscreen.name }}</h4>
+                                    <p>{{ recommendations.extras.sunscreen.brand }}</p>
+                                    <span class="extra-reason">{{ recommendations.extras.sunscreen.reason }}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-footer">
+                <div class="footer-card">
+                    <h3><i class="fas fa-lightbulb"></i> Pro Tips</h3>
+                    <ul>
+                        <li>Always test foundation on your jawline, not your hand</li>
+                        <li>Apply concealer in an upside-down triangle under eyes for best brightening</li>
+                        <li>Smile and apply blush to the apples of your cheeks</li>
+                        <li>Use lip liner for longer-lasting lipstick</li>
+                    </ul>
+                </div>
+                <div class="footer-card">
+                    <h3><i class="fas fa-share-alt"></i> Share Your Results</h3>
+                    <p>Love your recommendations? Share them with friends!</p>
+                    <div class="share-buttons">
+                        <button class="share-btn twitter" onclick="shareOnTwitter()">
+                            <i class="fab fa-twitter"></i>
+                        </button>
+                        <button class="share-btn facebook" onclick="shareOnFacebook()">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button class="share-btn pinterest" onclick="shareOnPinterest()">
+                            <i class="fab fa-pinterest-p"></i>
+                        </button>
+                        <button class="share-btn copy" onclick="copyResults()">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Shade Finder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        function shareOnTwitter() {
+            const text = "I found my perfect makeup shades with AI Shade Finder! 🎨✨";
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}`, '_blank');
+        }
+        
+        function shareOnFacebook() {
+            window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(window.location.href), '_blank');
+        }
+        
+        function shareOnPinterest() {
+            const description = "Check out AI Shade Finder - find your perfect makeup match!";
+            window.open(`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&description=${encodeURIComponent(description)}`, '_blank');
+        }
+        
+        function copyResults() {
+            const results = `My AI Shade Finder Results:\nFoundation: {{ recommendations.foundation.name }} by {{ recommendations.foundation.brand }}\nBlush: {{ recommendations.blush.name }}\nDay Lip: {{ recommendations.lipstick.day.name }}\nOffice Lip: {{ recommendations.lipstick.office.name }}\nParty Lip: {{ recommendations.lipstick.party.name }}`;
+            navigator.clipboard.writeText(results).then(() => {
+                alert('Results copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>

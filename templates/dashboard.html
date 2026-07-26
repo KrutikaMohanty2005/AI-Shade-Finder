@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Shade Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-magic"></i>
+                <span>AI Shade Finder</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/form">Find Shade</a>
+                <a href="/search">Search Products</a>
+                <a href="/dashboard" class="active">Dashboard</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="dashboard-page">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="welcome-section">
+                    <h1>Welcome, {{ user.name or 'Beauty Enthusiast' }}!</h1>
+                    <p>Your personalized beauty dashboard</p>
+                </div>
+                <a href="/form" class="btn btn-primary">
+                    <i class="fas fa-plus"></i>
+                    New Analysis
+                </a>
+            </div>
+
+            <div class="dashboard-grid">
+                <!-- Profile Card -->
+                <div class="dashboard-card profile-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-user-circle"></i> Your Profile</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Skin Tone</span>
+                                <span class="stat-value">{{ user.skin_tone or 'Not set' }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Undertone</span>
+                                <span class="stat-value">{{ user.undertone or 'Not set' }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Skin Type</span>
+                                <span class="stat-value">{{ user.skin_type or 'Not set' }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Finish</span>
+                                <span class="stat-value">{{ user.finish or 'Satin' }}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Coverage</span>
+                                <span class="stat-value">{{ user.coverage or 'Medium' }}</span>
+                            </div>
+                        </div>
+                        <a href="/form" class="btn btn-outline btn-block">
+                            <i class="fas fa-edit"></i>
+                            Update Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Recommendations -->
+                <div class="dashboard-card quick-recs-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-magic"></i> Quick Recommendations</h2>
+                    </div>
+                    <div class="card-body">
+                        {% if recommendations %}
+                        <div class="quick-recs-grid">
+                            <div class="quick-rec-item foundation">
+                                <div class="rec-icon"><i class="fas fa-tint"></i></div>
+                                <div class="rec-info">
+                                    <span class="rec-category">Foundation</span>
+                                    <h4>{{ recommendations.foundation.name }}</h4>
+                                    <p>{{ recommendations.foundation.brand }}</p>
+                                </div>
+                            </div>
+                            <div class="quick-rec-item blush">
+                                <div class="rec-icon"><i class="fas fa-heart"></i></div>
+                                <div class="rec-info">
+                                    <span class="rec-category">Blush</span>
+                                    <h4>{{ recommendations.blush.name }}</h4>
+                                </div>
+                            </div>
+                            <div class="quick-rec-item lipstick">
+                                <div class="rec-icon"><i class="fas fa-kiss"></i></div>
+                                <div class="rec-info">
+                                    <span class="rec-category">Day Lip</span>
+                                    <h4>{{ recommendations.lipstick.day.name }}</h4>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="/results" class="btn btn-primary btn-block">
+                            <i class="fas fa-eye"></i>
+                            View All Recommendations
+                        </a>
+                        {% else %}
+                        <div class="empty-state">
+                            <i class="fas fa-magic"></i>
+                            <h3>No Recommendations Yet</h3>
+                            <p>Take our shade finder quiz to get personalized recommendations!</p>
+                            <a href="/form" class="btn btn-primary">
+                                <i class="fas fa-play"></i>
+                                Start Now
+                            </a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Recommendation History -->
+                <div class="dashboard-card history-card full-width">
+                    <div class="card-header">
+                        <h2><i class="fas fa-history"></i> Recommendation History</h2>
+                    </div>
+                    <div class="card-body">
+                        {% if history %}
+                        <div class="history-table-wrapper">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Skin Tone</th>
+                                        <th>Undertone</th>
+                                        <th>Skin Type</th>
+                                        <th>Foundation</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for rec in history %}
+                                    <tr>
+                                        <td>{{ rec.created_at.strftime('%Y-%m-%d') if rec.created_at else 'N/A' }}</td>
+                                        <td>{{ rec.skin_tone }}</td>
+                                        <td>{{ rec.undertone }}</td>
+                                        <td>{{ rec.skin_type }}</td>
+                                        <td>{{ rec.foundation|tojson|truncate(30) if rec.foundation else 'N/A' }}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline" onclick="viewRecommendation({{ rec.id }})">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        {% else %}
+                        <div class="empty-state">
+                            <i class="fas fa-history"></i>
+                            <h3>No History Yet</h3>
+                            <p>Your recommendation history will appear here</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Favorites Section -->
+                <div class="dashboard-card favorites-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-heart"></i> Favorites</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="empty-state">
+                            <i class="fas fa-heart-broken"></i>
+                            <h3>No Favorites Yet</h3>
+                            <p>Save your favorite products to your wishlist</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="dashboard-card actions-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="actions-list">
+                            <a href="/form" class="action-item">
+                                <div class="action-icon"><i class="fas fa-redo"></i></div>
+                                <span>New Analysis</span>
+                            </a>
+                            <a href="/search" class="action-item">
+                                <div class="action-icon"><i class="fas fa-search"></i></div>
+                                <span>Search Products</span>
+                            </a>
+                            <a href="#" class="action-item">
+                                <div class="action-icon"><i class="fas fa-camera"></i></div>
+                                <span>AI Face Scan</span>
+                                <span class="coming-soon">Coming Soon</span>
+                            </a>
+                            <a href="#" class="action-item">
+                                <div class="action-icon"><i class="fas fa-chart-line"></i></div>
+                                <span>Skin Analysis</span>
+                                <span class="coming-soon">Coming Soon</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Future Features -->
+                <div class="dashboard-card future-card full-width">
+                    <div class="card-header">
+                        <h2><i class="fas fa-rocket"></i> Coming Soon</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="future-features-grid">
+                            <div class="future-feature">
+                                <i class="fas fa-camera-retro"></i>
+                                <h4>AI Face Scan</h4>
+                                <p>Upload a photo for instant shade matching</p>
+                            </div>
+                            <div class="future-feature">
+                                <i class="fas fa-user-md"></i>
+                                <h4>Skin Health Analysis</h4>
+                                <p>Detect acne, dark circles, and more</p>
+                            </div>
+                            <div class="future-feature">
+                                <i class="fas fa-notes-medical"></i>
+                                <h4>Skincare Routine</h4>
+                                <p>Personalized skincare recommendations</p>
+                            </div>
+                            <div class="future-feature">
+                                <i class="fas fa-star"></i>
+                                <h4>Product Ratings</h4>
+                                <p>Rate and review recommended products</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Shade Finder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        function viewRecommendation(id) {
+            alert('Recommendation detail view coming soon!');
+        }
+    </script>
+</body>
+</html>

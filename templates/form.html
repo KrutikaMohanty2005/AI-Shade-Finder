@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Your Shade - AI Shade Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <i class="fas fa-magic"></i>
+                <span>AI Shade Finder</span>
+            </a>
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="/form" class="active">Find Shade</a>
+                <a href="/search">Search Products</a>
+                <a href="/dashboard">Dashboard</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <main class="form-page">
+        <div class="form-container">
+            <div class="form-header">
+                <span class="form-badge">Step 1 of 1</span>
+                <h1>Tell Us About Your Skin</h1>
+                <p>Help our AI find your perfect makeup match by sharing a few details</p>
+            </div>
+
+            <form id="shadeForm" class="shade-form">
+                <div class="form-section">
+                    <h2><i class="fas fa-user"></i> Basic Information</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" placeholder="Enter your age" min="13" max="100">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fas fa-palette"></i> Skin Profile</h2>
+                    
+                    <div class="form-group">
+                        <label for="skin_tone">Skin Tone</label>
+                        <div class="option-grid">
+                            <label class="option-card" data-value="Fair">
+                                <input type="radio" name="skin_tone" value="Fair" required>
+                                <div class="option-content">
+                                    <div class="skin-tone-preview" style="background: linear-gradient(135deg, #FDEBD0, #F5CBA7);"></div>
+                                    <span class="option-title">Fair</span>
+                                    <span class="option-desc">Light porcelain complexion</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Light">
+                                <input type="radio" name="skin_tone" value="Light" required>
+                                <div class="option-content">
+                                    <div class="skin-tone-preview" style="background: linear-gradient(135deg, #F5CBA7, #E8BE7C);"></div>
+                                    <span class="option-title">Light</span>
+                                    <span class="option-desc">Light beige complexion</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Medium">
+                                <input type="radio" name="skin_tone" value="Medium" required>
+                                <div class="option-content">
+                                    <div class="skin-tone-preview" style="background: linear-gradient(135deg, #E8BE7C, #D4A574);"></div>
+                                    <span class="option-title">Medium</span>
+                                    <span class="option-desc">Warm golden complexion</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Tan">
+                                <input type="radio" name="skin_tone" value="Tan" required>
+                                <div class="option-content">
+                                    <div class="skin-tone-preview" style="background: linear-gradient(135deg, #D4A574, #C68E5B);"></div>
+                                    <span class="option-title">Tan</span>
+                                    <span class="option-desc">Sun-kissed complexion</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Deep">
+                                <input type="radio" name="skin_tone" value="Deep" required>
+                                <div class="option-content">
+                                    <div class="skin-tone-preview" style="background: linear-gradient(135deg, #C68E5B, #8D5524);"></div>
+                                    <span class="option-title">Deep</span>
+                                    <span class="option-desc">Rich deep complexion</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="undertone">Undertone</label>
+                        <div class="option-grid four-col">
+                            <label class="option-card" data-value="Warm">
+                                <input type="radio" name="undertone" value="Warm" required>
+                                <div class="option-content">
+                                    <div class="undertone-preview warm"></div>
+                                    <span class="option-title">Warm</span>
+                                    <span class="option-desc">Golden, peachy, yellow hues</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Cool">
+                                <input type="radio" name="undertone" value="Cool" required>
+                                <div class="option-content">
+                                    <div class="undertone-preview cool"></div>
+                                    <span class="option-title">Cool</span>
+                                    <span class="option-desc">Pink, red, blue hues</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Neutral">
+                                <input type="radio" name="undertone" value="Neutral" required>
+                                <div class="option-content">
+                                    <div class="undertone-preview neutral"></div>
+                                    <span class="option-title">Neutral</span>
+                                    <span class="option-desc">Mix of warm and cool</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Olive">
+                                <input type="radio" name="undertone" value="Olive" required>
+                                <div class="option-content">
+                                    <div class="undertone-preview olive"></div>
+                                    <span class="option-title">Olive</span>
+                                    <span class="option-desc">Greenish, golden hues</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="skin_type">Skin Type</label>
+                        <div class="option-grid">
+                            <label class="option-card" data-value="Oily">
+                                <input type="radio" name="skin_type" value="Oily" required>
+                                <div class="option-content">
+                                    <i class="fas fa-tint option-icon"></i>
+                                    <span class="option-title">Oily</span>
+                                    <span class="option-desc">Shiny, prone to breakouts</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Dry">
+                                <input type="radio" name="skin_type" value="Dry" required>
+                                <div class="option-content">
+                                    <i class="fas fa-water option-icon"></i>
+                                    <span class="option-title">Dry</span>
+                                    <span class="option-desc">Tight, flaky patches</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Combination">
+                                <input type="radio" name="skin_type" value="Combination" required>
+                                <div class="option-content">
+                                    <i class="fas fa-random option-icon"></i>
+                                    <span class="option-title">Combination</span>
+                                    <span class="option-desc">Oily T-zone, dry cheeks</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Sensitive">
+                                <input type="radio" name="skin_type" value="Sensitive" required>
+                                <div class="option-content">
+                                    <i class="fas fa-heart option-icon"></i>
+                                    <span class="option-title">Sensitive</span>
+                                    <span class="option-desc">Easily irritated, reactive</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Normal">
+                                <input type="radio" name="skin_type" value="Normal" required>
+                                <div class="option-content">
+                                    <i class="fas fa-smile option-icon"></i>
+                                    <span class="option-title">Normal</span>
+                                    <span class="option-desc">Balanced, few issues</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2><i class="fas fa-magic"></i> Optional Preferences</h2>
+                    
+                    <div class="form-group">
+                        <label for="finish">Preferred Finish</label>
+                        <div class="option-grid three-col">
+                            <label class="option-card" data-value="Matte">
+                                <input type="radio" name="finish" value="Matte">
+                                <div class="option-content">
+                                    <i class="fas fa-minus-circle option-icon"></i>
+                                    <span class="option-title">Matte</span>
+                                    <span class="option-desc"> shine-free, velvety</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Dewy">
+                                <input type="radio" name="finish" value="Dewy">
+                                <div class="option-content">
+                                    <i class="fas fa-sun option-icon"></i>
+                                    <span class="option-title">Dewy</span>
+                                    <span class="option-desc">Radiant, glowing</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Satin">
+                                <input type="radio" name="finish" value="Satin">
+                                <div class="option-content">
+                                    <i class="fas fa-feather option-icon"></i>
+                                    <span class="option-title">Satin</span>
+                                    <span class="option-desc">Natural, soft sheen</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="coverage">Coverage Level</label>
+                        <div class="option-grid three-col">
+                            <label class="option-card" data-value="Light">
+                                <input type="radio" name="coverage" value="Light">
+                                <div class="option-content">
+                                    <span class="coverage-bars">
+                                        <span class="bar active"></span>
+                                        <span class="bar"></span>
+                                        <span class="bar"></span>
+                                    </span>
+                                    <span class="option-title">Light</span>
+                                    <span class="option-desc">Sheer, natural look</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Medium">
+                                <input type="radio" name="coverage" value="Medium">
+                                <div class="option-content">
+                                    <span class="coverage-bars">
+                                        <span class="bar active"></span>
+                                        <span class="bar active"></span>
+                                        <span class="bar"></span>
+                                    </span>
+                                    <span class="option-title">Medium</span>
+                                    <span class="option-desc">Buildable, evens out</span>
+                                </div>
+                            </label>
+                            <label class="option-card" data-value="Full">
+                                <input type="radio" name="coverage" value="Full">
+                                <div class="option-content">
+                                    <span class="coverage-bars">
+                                        <span class="bar active"></span>
+                                        <span class="bar active"></span>
+                                        <span class="bar active"></span>
+                                    </span>
+                                    <span class="option-title">Full</span>
+                                    <span class="option-desc">Complete, flawless</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">
+                        <i class="fas fa-magic"></i>
+                        Get My Recommendations
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 AI Shade Finder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
